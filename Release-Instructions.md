@@ -14,10 +14,11 @@ Please follow these steps in order to make a release:
    ```
 
    [Twine](https://github.com/pypa/twine) is a PyPI upload tool that can be
-installed with pip:
-
+installed with pip
+   
+   [Wheel](https://github.com/pypa/wheel) is used for generating bdist_wheel on packaging
    ```shell
-   $ pip install twine
+   $ pip install twine wheel
    ```
 4. Change the `azure-functions` version in the worker repo and create a PR to the worker dev branch (e.g. [Sample PR](https://github.com/Azure/azure-functions-python-worker/pull/544/files))
 5. Ensure that buildbots are green for step 4 (tests are currently coupled between the worker and library repos)
