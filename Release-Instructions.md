@@ -20,6 +20,8 @@ installed with pip
    ```shell
    $ pip install twine wheel
    ```
+
+   You may need to setup ~/.pypirc file for your test.pypi credentials. ([Instruction Here](https://packaging.python.org/guides/using-testpypi/))
 4. Change the `azure-functions` version in the worker repo and create a PR to the worker dev branch (e.g. [Sample PR](https://github.com/Azure/azure-functions-python-worker/pull/544/files))
 5. Ensure that buildbots are green for step 4 (tests are currently coupled between the worker and library repos)
 6. Push the version update to the master branch.
