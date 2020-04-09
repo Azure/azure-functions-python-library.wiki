@@ -22,7 +22,7 @@ installed with pip
    ```
 
    You may need to setup ~/.pypirc file for your test.pypi credentials. ([Instruction Here](https://packaging.python.org/guides/using-testpypi/))
-4. [Optional] Wait for the azure-functions-worker to be run with the new azure-functions library on test.pypi
+4. [Optional] Wait for the azure-functions-worker E2E to run with the new azure-functions library on test.pypi
 
 ***
 
