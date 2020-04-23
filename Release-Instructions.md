@@ -5,7 +5,7 @@ Please follow these steps in order to make a release:
 
 1. Ensure that buildbots in the dev branch are green.
 2. Increase the version field in `azure.functions.__init__.py`.
-3. Make a TestPyPI release from the dev branch, this will be used in azure-functions-worker E2E test:
+3. Make a TestPyPI release from the dev branch, **this will be used in azure-functions-worker E2E test**:
 
    ```shell
    $ rm dist/*
@@ -13,7 +13,7 @@ Please follow these steps in order to make a release:
    $ twine upload --repository-url https://test.pypi.org/legacy/ dist/*
    ```
 
-   [Twine](https://github.com/pypa/twine) is a PyPI upload tool that can be
+   [Twine](https://github.com/pypa/twine) is a PyPi upload tool that can be
 installed with pip
    
    [Wheel](https://github.com/pypa/wheel) is used for generating bdist_wheel on packaging
@@ -31,13 +31,11 @@ installed with pip
 7. Push the version update to the master branch.
 8. Verify that the buildbots are still green.
 9. Create a git tag corresponding to the new version and push it.
-10. Make an official PyPI release:
+10. Make an official PyPi release:
 
    ```shell
    $ rm dist/*
    $ python setup.py sdist bdist_wheel
    $ twine upload dist/*
    ```
-
-   
 
