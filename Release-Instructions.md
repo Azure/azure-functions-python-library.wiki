@@ -5,7 +5,8 @@ Please follow these steps in order to make a release:
 
 1. Ensure that buildbots in the dev branch are green.
 2. Increase the version field in `azure.functions.__init__.py`.
-3. Make a TestPyPI release from the dev branch, **this will be used in azure-functions-worker E2E test**:
+3. Push the commit with the new version to the `dev` branch
+4. Make a TestPyPI release from the dev branch, **this will be used in azure-functions-worker E2E test**:
 
    ```shell
    $ rm dist/*
@@ -22,7 +23,7 @@ installed with pip
    ```
 
    You may need to setup ~/.pypirc file for your test.pypi credentials. ([Instruction Here](https://packaging.python.org/guides/using-testpypi/))
-4. [Optional] Wait for the azure-functions-worker E2E to run with the new azure-functions library on test.pypi
+5. [Optional] Wait for the azure-functions-worker E2E to run with the new azure-functions library on test.pypi
 
 ***
 
