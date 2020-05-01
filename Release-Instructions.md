@@ -9,9 +9,9 @@ Please follow these steps in order to make a release:
 4. Make a TestPyPi release from the dev branch, **this will be used in azure-functions-worker E2E test**:
 
    ```shell
-   $ rm dist/*
-   $ python setup.py sdist bdist_wheel
-   $ twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+   rm dist/*
+   python setup.py sdist bdist_wheel
+   twine upload --repository-url https://test.pypi.org/legacy/ dist/*
    ```
 
    [Twine](https://github.com/pypa/twine) is a PyPi upload tool that can be
@@ -19,7 +19,7 @@ installed with pip
    
    [Wheel](https://github.com/pypa/wheel) is used for generating bdist_wheel on packaging
    ```shell
-   $ pip install twine wheel
+   pip install twine wheel
    ```
 
    You may need to setup ~/.pypirc file for your test.pypi credentials. ([Instruction Here](https://packaging.python.org/guides/using-testpypi/))
@@ -30,16 +30,16 @@ installed with pip
 
 ***
 
-6. Push the version update commit to the master branch
-7. Tag the latest master branch commit with the version number (e.g. v1.1.0)
-8. Create a GitHub release according to the tag with the release note in it.
-9. Make an official PyPi release:
+6. Create a release branch (e.g. `release/1.1.0`) and push it.
+7. Make an official PyPi release:
 
    ```shell
-   $ rm dist/*
-   $ python setup.py sdist bdist_wheel
-   $ twine upload dist/*
+   rm dist/*
+   python setup.py sdist bdist_wheel
+   twine upload dist/*
    ```
+8. Tag the `release/<version>` commit when making a GitHub release (e.g. 1.1.0).
+9. Merge the `release/<version>` back to master.
 
 ***
 
