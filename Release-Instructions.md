@@ -3,7 +3,7 @@ Release Instructions
 
 Please follow these steps in order to make a release:
 
-[ ] Ensure that buildbots in the dev branch are green.
+1. Ensure that buildbots in the dev branch are green.
 2. Increase the version field in `azure.functions.__init__.py`.
 3. Push the commit with the new version to the `dev` branch.
 4. Make a TestPyPi release from the dev branch, **this will be used in azure-functions-worker E2E test**:
