@@ -23,7 +23,10 @@ installed with pip
    ```
 
    You may need to setup ~/.pypirc file for your test.pypi credentials. ([Instruction Here](https://packaging.python.org/guides/using-testpypi/))
-5. [Optional] Wait for the azure-functions-worker E2E to run with the new azure-functions library on test.pypi. You can do this by creating a new worker release commit PR. The E2E test will pick up the latest library change in TestPyPi.
+5. [Optional] Wait for the azure-functions-worker E2E to run with the new azure-functions library on test.pypi.
+  - You can do this by creating a new worker release commit PR (e.g. updating the version field in setup.py).
+  - Create a PR against this new version in Python Worker.
+  - The E2E test will pick up the latest library change in TestPyPi.
 
 ***
 
