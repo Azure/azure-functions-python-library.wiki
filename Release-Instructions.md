@@ -1,49 +1,50 @@
-Release Instructions
-====================
+# Azure Functions Library Release instructions
 
 Please follow these steps in order to make a release:
 
-1. Ensure that buildbots in the dev branch are green.
-2. Increase the version field in `azure.functions.__init__.py`.
-3. Push the commit with the new version to the `dev` branch.
-4. Make a TestPyPi release from the dev branch, **this will be used in azure-functions-worker E2E test**:
+0. Check the [prerequisites](#prerequisites) listed below.
+1. Ensure that build bots in the `dev` branch are green. 
+2. Create a new release branch - `release/X.Y.Z` and checkout.
+	* We use a version of [GitHub flow](https://guides.github.com/introduction/flow/) for release - creating a branch for release.
+3. Increase the version field in `azure.functions.__init__.py`.
+4. Push the commit with the new version to the `release/X.Y.Z` branch.
+5. Make a TestPyPI release from the `release/X.Y.Z` branch, **this will be used in azure-functions-worker E2E test**. Check /Prerequisites/ below:
 
-   ```shell
-   rm dist/*
-   python setup.py sdist bdist_wheel
-   twine upload --repository-url https://test.pypi.org/legacy/ dist/*
-   ```
+```shell
+rm dist/*
+python setup.py sdist bdist_wheel
+twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+```
+Verify in the Cheese shoppe: [azure-functions · TestPyPI](https://test.pypi.org/project/azure-functions/)
 
-   [Twine](https://github.com/pypa/twine) is a PyPi upload tool that can be
-installed with pip
-   
-   [Wheel](https://github.com/pypa/wheel) is used for generating bdist_wheel on packaging
-   ```shell
-   pip install twine wheel
-   ```
-
-   You may need to setup ~/.pypirc file for your test.pypi credentials. ([Instruction Here](https://packaging.python.org/guides/using-testpypi/))
-5. Wait for the azure-functions-worker E2E to run with the new azure-functions library on test.pypi.
-  - You can do this by creating a new worker release commit PR (e.g. updating the version field in setup.py).
-  - Create a PR against this new version in Python Worker.
-  - The E2E test will pick up the latest library change in TestPyPi.
-
-***
-
-6. Create a release branch (e.g. `release/1.1.0`) and push it.
+6. Start a new run from the dev branch of the [azure-functions-python-worker](https://github.com/Azure/azure-functions-python-worker) - [Using the Run Pipelines option and choosing the dev branch](https://azfunc.visualstudio.com/Azure%20Functions%20Python/_build?definitionId=3&_a=summary). This will run the E2E pipeline with the new Test version of the python library, as defined in the [linux_devops_build.sh](https://github.com/Azure/azure-functions-python-worker/blob/dev/.ci/linux_devops_build.sh) file.
+	* Wait for the [azure-functions-python-worker](https://github.com/Azure/azure-functions-python-worker) E2E to run with the new azure-functions library on test.pypi.
+	* Once **green** - proceed.
+	* If **red**, then add the hotfix in the release branch, publish the new wheel, and test again.
 7. Make an official PyPi release:
 
-   ```shell
-   rm dist/*
-   python setup.py sdist bdist_wheel
-   twine upload dist/*
-   ```
-8. Tag the `release/<version>` commit when making a GitHub release (e.g. 1.1.0).
-9. Merge the `release/<version>` back to master.
+```shell
+rm dist/*
+python setup.py sdist bdist_wheel
+twine upload dist/*
+```
+
+Verify the release in the Cheese shoppe: [azure-functions · PyPI](https://pypi.org/project/azure-functions/)
+6. Tag the `release/X.Y.Z` commit when making a GitHub release (e.g. 1.1.0).
+7. Merge the `release/X.Y.Z` back to `master` and `dev` branches.
+
+#### Continue releasing the worker
+
+8. Create a new release/X.Y.Z branch in the [azure-functions-python-worker](https://github.com/Azure/azure-functions-python-worker) repo.
+9. Change the `azure-functions` version in the worker repo and create a PR to the worker dev branch (e.g. [Sample PR](https://github.com/Azure/azure-functions-python-worker/pull/544/files)) - This changes the production version used in the worker.
+10. Ensure that build bots are green for step 4 (tests are currently coupled between the worker and library repos).
 
 ***
+### Prerequisites:
+* [Twine](https://github.com/pypa/twine) is a PyPi upload tool that can be installed with pip.
+* [Wheel](https://github.com/pypa/wheel) is used for generating `bdist_wheel` on packaging.
 
-**Continue releasing the worker**
-
-10. Change the `azure-functions` version in the worker repo and create a PR to the worker dev branch (e.g. [Sample PR](https://github.com/Azure/azure-functions-python-worker/pull/544/files))
-11. Ensure that buildbots are green for step 4 (tests are currently coupled between the worker and library repos)
+```shell
+pip install twine wheel
+```
+* You may need to set up the `~/.pypirc` file for your test.pypi credentials.([Instructions here](https://packaging.python.org/guides/using-testpypi/))
