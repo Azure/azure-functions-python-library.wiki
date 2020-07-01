@@ -56,8 +56,9 @@ pip install twine wheel
 production release => master
 next release => dev
 feature prefix => <alias>/
+bugfix prefix => bugfix/
 release prefix => release/
-bugfix => bugfix/
-hotfix => hotfix/
-support => support/
+hotfix prefix => hotfix/
+support prefix => support/
+version tag prefix => ''
 ```
