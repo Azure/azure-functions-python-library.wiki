@@ -2,7 +2,7 @@
 
 Please follow these steps in order to make a release:
 
-0. Check the [prerequisites](#prerequisites) listed below.
+0. Check the [prerequisites](#prerequisites) listed below and ensure `git flow` is properly setup.
 1. Ensure that build bots in the `dev` branch are green. 
 2. Create a new release branch - `release/X.Y.Z` and checkout.
     * We use a version of [GitHub flow](https://guides.github.com/introduction/flow/) for release - creating a branch for release.
@@ -34,7 +34,12 @@ twine upload dist/*
 Verify the release in the Cheese shoppe: [azure-functions · PyPI](https://pypi.org/project/azure-functions/)
 
 8. Tag the `release/X.Y.Z` commit when making a GitHub release (e.g. 1.1.0) and merge the `release/X.Y.Z` back to `master` and `dev` branches.
-    * Use command `git flow release finish <major>.<minor>.<patch>` to back merge dev, forward master, and create a new <major>.<minor>.<patch> tag.
+    * This can be simplified by `git flow release finish <major>.<minor>.<patch>`
+        * back merge **dev**
+        * forward **master**
+        * create a new **<major>.<minor>.<patch>** tag
+
+9. Remember to push update the latest **dev**, **master** and upload the **tag** to the remote repository.
 
 #### Continue releasing the worker
 
@@ -51,7 +56,7 @@ Verify the release in the Cheese shoppe: [azure-functions · PyPI](https://pypi.
 pip install twine wheel
 ```
 * You may need to set up the `~/.pypirc` file for your test.pypi credentials.([Instructions here](https://packaging.python.org/guides/using-testpypi/))
-* Git flow setup
+* Git flow setup `git flow init`
 ```
 production release => master
 next release => dev
