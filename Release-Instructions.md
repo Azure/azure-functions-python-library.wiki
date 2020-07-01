@@ -6,7 +6,7 @@ Please follow these steps in order to make a release:
 1. Ensure that build bots in the `dev` branch are green. 
 2. Create a new release branch - `release/X.Y.Z` and checkout.
 	* We use a version of [GitHub flow](https://guides.github.com/introduction/flow/) for release - creating a branch for release.
-        * Use command `git flow release start <major>.<minor>.<patch>`
+	* Use command `git flow release start <major>.<minor>.<patch>`
 3. Increase the version field in `azure.functions.__init__.py`.
 4. Push the commit with the new version to the `release/X.Y.Z` branch.
 5. Make a TestPyPI release from the `release/X.Y.Z` branch, **this will be used in azure-functions-worker E2E test**. Check /Prerequisites/ below:
