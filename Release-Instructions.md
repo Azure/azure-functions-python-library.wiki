@@ -37,7 +37,7 @@ Verify the release in the Cheese shoppe: [azure-functions · PyPI](https://pypi.
     * This can be simplified by `git flow release finish <major>.<minor>.<patch>`
         * back merge **dev**
         * forward **master**
-        * create a new **<major>.<minor>.<patch>** tag
+        * create a new `<major>.<minor>.<patch>` tag
 
 9. Remember to push update the latest **dev**, **master** and upload the **tag** to the remote repository.
 
