@@ -5,8 +5,9 @@ Please follow these steps in order to make a release:
 0. Check the [prerequisites](#prerequisites) listed below.
 1. Ensure that build bots in the `dev` branch are green. 
 2. Create a new release branch - `release/X.Y.Z` and checkout.
-	* We use a version of [GitHub flow](https://guides.github.com/introduction/flow/) for release - creating a branch for release.
-	* Use command `git flow release start <major>.<minor>.<patch>` and `git flow release publish <major>.<minor>.<patch>`.
+    * We use a version of [GitHub flow](https://guides.github.com/introduction/flow/) for release - creating a branch for release.
+    * Use command `git flow release start <major>.<minor>.<patch>` to create a new local release branch.
+    * Use command `git flow release publish <major>.<minor>.<patch>` to push the branch into remote repository.
 3. Increase the version field in `azure.functions.__init__.py`.
 4. Push the commit with the new version to the `release/X.Y.Z` branch.
 5. Make a TestPyPI release from the `release/X.Y.Z` branch, **this will be used in azure-functions-worker E2E test**. Check /Prerequisites/ below:
@@ -32,9 +33,8 @@ twine upload dist/*
 
 Verify the release in the Cheese shoppe: [azure-functions · PyPI](https://pypi.org/project/azure-functions/)
 
-8. Tag the `release/X.Y.Z` commit when making a GitHub release (e.g. 1.1.0).
-
-9. Merge the `release/X.Y.Z` back to `master` and `dev` branches.
+8. Tag the `release/X.Y.Z` commit when making a GitHub release (e.g. 1.1.0) and merge the `release/X.Y.Z` back to `master` and `dev` branches.
+    * Use command `git flow release finish <major>.<minor>.<patch>` to back merge dev, forward master, and create a new <major>.<minor>.<patch> tag.
 
 #### Continue releasing the worker
 
