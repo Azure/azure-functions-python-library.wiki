@@ -6,6 +6,7 @@ Please follow these steps in order to make a release:
 1. Ensure that build bots in the `dev` branch are green. 
 2. Create a new release branch - `release/X.Y.Z` and checkout.
 	* We use a version of [GitHub flow](https://guides.github.com/introduction/flow/) for release - creating a branch for release.
+        * Use command `git flow release start <major>.<minor>.<patch>`
 3. Increase the version field in `azure.functions.__init__.py`.
 4. Push the commit with the new version to the `release/X.Y.Z` branch.
 5. Make a TestPyPI release from the `release/X.Y.Z` branch, **this will be used in azure-functions-worker E2E test**. Check /Prerequisites/ below:
@@ -50,3 +51,13 @@ Verify the release in the Cheese shoppe: [azure-functions · PyPI](https://pypi.
 pip install twine wheel
 ```
 * You may need to set up the `~/.pypirc` file for your test.pypi credentials.([Instructions here](https://packaging.python.org/guides/using-testpypi/))
+* Git flow setup
+```
+production release => master
+next release => dev
+feature prefix => <alias>/
+release prefix => release/
+bugfix => bugfix/
+hotfix => hotfix/
+support => support/
+```
