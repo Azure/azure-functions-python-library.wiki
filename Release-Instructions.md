@@ -30,14 +30,16 @@ twine upload dist/*
 ```
 
 Verify the release in the Cheese shoppe: [azure-functions · PyPI](https://pypi.org/project/azure-functions/)
-6. Tag the `release/X.Y.Z` commit when making a GitHub release (e.g. 1.1.0).
-7. Merge the `release/X.Y.Z` back to `master` and `dev` branches.
+
+8. Tag the `release/X.Y.Z` commit when making a GitHub release (e.g. 1.1.0).
+
+9. Merge the `release/X.Y.Z` back to `master` and `dev` branches.
 
 #### Continue releasing the worker
 
-8. Create a new release/X.Y.Z branch in the [azure-functions-python-worker](https://github.com/Azure/azure-functions-python-worker) repo.
-9. Change the `azure-functions` version in the worker repo and create a PR to the worker dev branch (e.g. [Sample PR](https://github.com/Azure/azure-functions-python-worker/pull/544/files)) - This changes the production version used in the worker.
-10. Ensure that build bots are green for step 4 (tests are currently coupled between the worker and library repos).
+10. Create a new release/X.Y.Z branch in the [azure-functions-python-worker](https://github.com/Azure/azure-functions-python-worker) repo.
+11. Change the `azure-functions` version in the worker repo and create a PR to the worker dev branch (e.g. [Sample PR](https://github.com/Azure/azure-functions-python-worker/pull/544/files)) - This changes the production version used in the worker.
+12. Ensure that build bots are green for step 4 (tests are currently coupled between the worker and library repos).
 
 ***
 ### Prerequisites:
