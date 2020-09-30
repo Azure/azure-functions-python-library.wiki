@@ -10,6 +10,7 @@ Please follow these steps in order to make a release:
 3. Increase the version field in `azure.functions.__init__.py`.
 4. Push the commit with the new version to the `release/X.Y.Z` branch.
     * Use command `git flow release publish <major>.<minor>.<patch>` to push the branch into remote repository.
+    * If the above command fails (either due to origin not set correctly or unavailable), please use `git push <remote-alias-pointing-to-azure>` to push the release branch to Azure.
 5. Make a TestPyPI release from the `release/X.Y.Z` branch, **this will be used in azure-functions-worker E2E test**. Check /Prerequisites/ below:
 
 ```shell
