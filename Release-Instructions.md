@@ -40,7 +40,8 @@ Verify the release in the Cheese shoppe: [azure-functions · PyPI](https://pypi.
         * forward **master**
         * create a new `<major>.<minor>.<patch>` tag
 
-9. Remember to push update the latest **dev**, **master** and upload the **tag** to the remote repository.
+9. Remember to push update the latest **dev**, **master**, and upload the **tag** to the remote repository.
+10. In the [release page](https://github.com/Azure/azure-functions-python-library/releases), once you push the new tag, you should see it.
 
 #### Continue releasing the worker
 
