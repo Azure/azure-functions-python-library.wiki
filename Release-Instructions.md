@@ -1,7 +1,8 @@
 # Azure Functions Library Release instructions
 
 ### Try out the new release pipeline here
-https://azfunc.visualstudio.com/Azure%20Functions%20Python/_release?definitionId=5&view=mine&_a=releases
+https://azfunc.visualstudio.com/Azure%20Functions/_release?_a=releases&view=mine&definitionId=43
+
 1. Create a new release pipeline
 2. Fill in **NewLibraryVersion** parameter, for example, 1.6.3b
 3. Deploy each step and go through instructions in manual intervention steps
